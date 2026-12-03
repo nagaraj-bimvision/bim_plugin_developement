@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<RevitAddIns>
+
+	<AddIn Type="Application">
+
+		<Name>BVD Revit Security</Name>
+
+		<Assembly>
+			C:\Users\user\source\repos\BVD.RevitSecurity\BVD.RevitSecurity.Revit\bin\Debug\BVD.RevitSecurity.Revit.dll
+		</Assembly>
+
+		<AddInId>
+			5E6D8D6F-3A74-4D66-A5D1-1C1A4E0D1234
+		</AddInId>
+
+		<FullClassName>
+			BVD.RevitSecurity.Revit.Application.App
+		</FullClassName>
+
+		<VendorId>BVD</VendorId>
+
+		<VendorDescription>
+			BVD BIM Security
+		</VendorDescription>
+
+	</AddIn>
+
+</RevitAddIns>

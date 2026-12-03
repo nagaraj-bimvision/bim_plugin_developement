@@ -1,0 +1,67 @@
+<Window x:Class="BVD.RevitSecurity.Revit.UI.Views.TagAuditReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Tag Audit Report" Height="600" Width="1000"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header Section -->
+        <Border Grid.Row="0" Margin="15" Background="White" BorderBrush="#CCCCCC" BorderThickness="1">
+            <StackPanel Margin="15">
+                <TextBlock x:Name="TitleBlock" FontSize="18" FontWeight="Bold" Foreground="#333333" Margin="0,0,0,10"/>
+                <TextBlock x:Name="SummaryBlock" FontSize="12" Foreground="#666666" TextWrapping="Wrap"/>
+            </StackPanel>
+        </Border>
+
+        <!-- DataGrid Section with Scroll -->
+        <Border Grid.Row="1" Margin="15,0,15,15" Background="White" BorderBrush="#CCCCCC" BorderThickness="1">
+            <DataGrid x:Name="IssuesDataGrid"
+                      ItemsSource="{Binding}" 
+                      AutoGenerateColumns="False"
+                      CanUserAddRows="False"
+                      CanUserDeleteRows="False"
+                      RowBackground="White"
+                      AlternatingRowBackground="#F9F9F9"
+                      GridLinesVisibility="Horizontal"
+                      HorizontalGridLinesBrush="#E0E0E0"
+                      ScrollViewer.VerticalScrollBarVisibility="Auto"
+                      ScrollViewer.HorizontalScrollBarVisibility="Auto">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="S.No" Binding="{Binding SerialNumber}" Width="60" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Tag Name" Binding="{Binding TagName}" Width="150" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Element Name" Binding="{Binding ElementName}" Width="180" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Element ID" Binding="{Binding ElementId}" Width="100" IsReadOnly="false"/>
+                    <DataGridTextColumn Header="Issue Type" Binding="{Binding IssueType}" Width="130" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Category" Binding="{Binding TagCategory}" Width="100" IsReadOnly="True"/>
+                    <DataGridTextColumn Header="Description" Binding="{Binding Description}" Width="*" IsReadOnly="True"/>
+                </DataGrid.Columns>
+                <DataGrid.RowStyle>
+                    <Style TargetType="DataGridRow">
+                        <Setter Property="Height" Value="30"/>
+                    </Style>
+                </DataGrid.RowStyle>
+                <DataGrid.CellStyle>
+                    <Style TargetType="DataGridCell">
+                        <Setter Property="Padding" Value="8,4"/>
+                        <Setter Property="Foreground" Value="#333333"/>
+                    </Style>
+                </DataGrid.CellStyle>
+            </DataGrid>
+        </Border>
+
+        <!-- Footer Section -->
+        <Border Grid.Row="2" Margin="15">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <TextBlock x:Name="RecordCountBlock" FontSize="12" Foreground="#666666" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                <Button Content="Close" Width="80" Height="32" Click="Close_Click" 
+                        Background="#007ACC" Foreground="White" FontSize="12" Cursor="Hand"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

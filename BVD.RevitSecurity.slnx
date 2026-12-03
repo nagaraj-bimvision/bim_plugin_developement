@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="BVD.RevitSecurity.Core/BVD.RevitSecurity.Core.csproj" Id="a23759aa-42ad-49d5-beb1-aa7cf86a4b96" />
+  <Project Path="BVD.RevitSecurity.Revit/BVD.RevitSecurity.Revit.csproj" Id="3c655b56-1372-426d-b864-4664dc783174" />
+</Solution>
