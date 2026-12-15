@@ -69,16 +69,17 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (findTags != null)
             {
-                findTags.Image =
-                    LoadImage(Path.Combine(imageFolder, "find.png"));
-
+                ImageSource findIcon =
+                    LoadImage(Path.Combine(imageFolder, "find16.png"));
+                findTags.Image = findIcon;
+                findTags.LargeImage = findIcon;
             }
 
             // Lock Button
             PushButtonData lockButton =
                 new PushButtonData(
                     "BVDLockModel",
-                    "Lock1",
+                    "Lock",
                     assemblyPath,
                     "BVD.RevitSecurity.Revit.Commands.LockModelCommand");
 
@@ -87,9 +88,10 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (lockModel != null)
             {
-                lockModel.Image =
-                    LoadImage(Path.Combine(imageFolder, "lock.png"));
-               
+                ImageSource lockIcon =
+                    LoadImage(Path.Combine(imageFolder, "lock16.png"));
+                lockModel.Image = lockIcon;
+                lockModel.LargeImage = lockIcon;
             }
 
             // Unlock Button
@@ -105,10 +107,10 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (unlockModel != null)
             {
-                unlockModel.Image =
-                    LoadImage(Path.Combine(imageFolder, "unlock.png"));
-
-              
+                ImageSource unlockIcon =
+                    LoadImage(Path.Combine(imageFolder, "unlock16.png"));
+                unlockModel.Image = unlockIcon;
+                unlockModel.LargeImage = unlockIcon;
             }
         }
 
@@ -117,19 +119,30 @@ namespace BVD.RevitSecurity.Revit.Application
         {
             if (!File.Exists(imagePath))
             {
+                System.Diagnostics.Debug.WriteLine(
+                    "BVD icon not found: " + imagePath);
                 return null;
             }
 
-            BitmapImage image = new BitmapImage();
+            try
+            {
+                BitmapImage image = new BitmapImage();
 
-            image.BeginInit();
-            image.CacheOption = BitmapCacheOption.OnLoad;
-            image.UriSource = new Uri(imagePath);
-            image.EndInit();
+                image.BeginInit();
+                image.CacheOption = BitmapCacheOption.OnLoad;
+                image.CreateOptions = BitmapCreateOptions.IgnoreImageCache;
+                image.UriSource = new Uri(imagePath, UriKind.Absolute);
+                image.EndInit();
+                image.Freeze();
 
-            image.Freeze();
-
-            return image;
+                return image;
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine(
+                    "BVD icon load failed: " + imagePath + " - " + ex.Message);
+                return null;
+            }
         }
     }
 }
