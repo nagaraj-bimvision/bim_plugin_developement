@@ -69,17 +69,17 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (findTags != null)
             {
-                findTags.Image =
+                ImageSource findIcon =
                     LoadImage(Path.Combine(imageFolder, "find16.png"));
-                findTags.LargeImage =
-                    LoadImage(Path.Combine(imageFolder, "find32.png"));
+                findTags.Image = findIcon;
+                findTags.LargeImage = findIcon;
             }
 
             // Lock Button
             PushButtonData lockButton =
                 new PushButtonData(
                     "BVDLockModel",
-                    "Lock1",
+                    "Lock",
                     assemblyPath,
                     "BVD.RevitSecurity.Revit.Commands.LockModelCommand");
 
@@ -88,10 +88,10 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (lockModel != null)
             {
-                lockModel.Image =
+                ImageSource lockIcon =
                     LoadImage(Path.Combine(imageFolder, "lock16.png"));
-                lockModel.LargeImage =
-                    LoadImage(Path.Combine(imageFolder, "lock32.png"));
+                lockModel.Image = lockIcon;
+                lockModel.LargeImage = lockIcon;
             }
 
             // Unlock Button
@@ -107,10 +107,10 @@ namespace BVD.RevitSecurity.Revit.Application
 
             if (unlockModel != null)
             {
-                unlockModel.Image =
+                ImageSource unlockIcon =
                     LoadImage(Path.Combine(imageFolder, "unlock16.png"));
-                unlockModel.LargeImage =
-                    LoadImage(Path.Combine(imageFolder, "unlock32.png"));
+                unlockModel.Image = unlockIcon;
+                unlockModel.LargeImage = unlockIcon;
             }
         }
 
