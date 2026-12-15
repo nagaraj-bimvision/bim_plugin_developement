@@ -133,6 +133,7 @@ internal sealed class OpenPasswordDialog : Window
         if (authorized)
             return;
 
+
         if (!LockFileStore.IsSupportedDocument(document))
         {
             TaskDialog.Show(

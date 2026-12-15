@@ -7,9 +7,9 @@
 		<Name>BVD Revit Security</Name>
 
 		<Assembly>
-			C:\Users\user\source\repos\BVD.RevitSecurity\BVD.RevitSecurity.Revit\bin\Debug\BVD.RevitSecurity.Revit.dll
+			C:\Users\BIM Vision Devs\source\repos\BVD.RevitSecurity.git\bim_plugin_developement\BVD.RevitSecurity.Revit\bin\x64\Debug\BVD.RevitSecurity.Revit.dll
 		</Assembly>
-
+		
 		<AddInId>
 			5E6D8D6F-3A74-4D66-A5D1-1C1A4E0D1234
 		</AddInId>
